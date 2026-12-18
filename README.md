@@ -48,6 +48,7 @@ Plain HTML, CSS and vanilla JavaScript — zero dependencies, no build step, no 
 - `index.html` — the whole app (content, styles, and the small script that handles the checklist + language toggle).
 - `assets/` — official PDFs (photo norms, driving-licence guides, civil-status circulars, French-certification leaflets) and images (flag, coat of arms, visa map) used in the page.
 - `quotes.md` — unrelated personal notes, not part of the site.
+- `ROADMAP.md` — what's planned: recurring checks, pending fixes, and future project ideas.
 - `CONTEXT.md` — the detailed technical/context doc for AI assistants and contributors picking this project back up later.
 
 ## Contributing / editing
