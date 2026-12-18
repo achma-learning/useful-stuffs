@@ -39,6 +39,7 @@ _Last synced: 2026-12-18_
 - `assets/certifications-fr/` — TCF/DELF/DALF documents for the "Certifications de français" section: the Campus France/Institut français comparison leaflet, the official IFM 2026 tariff leaflet, the full bilingual 2026-2027 exam calendar, and the TCF score grid. **`depliant-ifm-2026-tarifs.pdf` was rebuilt at screen resolution** — the original download from if-maroc.org was 72MB (very high-res source images); this version is ~1.2MB and still fully legible. Don't replace it with the raw original.
 - The 14-centre table in that same section (`#francais`) links each city to its `if-maroc.org` page and each address to a Google Maps URL. **All 14 map links are real `maps.app.goo.gl` short links the user supplied directly** (not constructed search URLs). **Oujda has two**, shown as "Site 1" / "Site 2" — the user flagged it as having two locations; no further distinction (e.g. which is the médiathèque) is known, don't invent one. If a centre moves, ask the user for the new Maps link rather than reconstructing one.
 - `quotes.md` — unrelated personal notes. Not part of the site.
+- `ROADMAP.md` — the to-do list and future-projects list (recurring checks, pending fixes, ideas, done log). Add new plans there, not here.
 - `README.md` — the human-facing overview: what the page is, the list of 24 topics, how to run it locally, and a short contributing note. Keep it simple and short — it's for a person skimming GitHub, not an exhaustive doc. `CONTEXT.md` (this file) is the detailed one for AI assistants/contributors.
 
 ## 5. Rules For Editing This Code
@@ -77,13 +78,7 @@ _Last synced: 2026-12-18_
   - `#portails` gained (2026-12-18) an **AI Marketplace (ai.mmsp.gov.ma)** sub-block, placed right after the Idarati/Wraqi links-row (same ministry: Transition Numérique). It lists the catalogue **as of 18/12/2026**: 4 live solutions (Idarati AI, Sovereign Meeting Assistant, Sovereign Document Suite, Bulletin Officiel Search — all 4 URLs returned HTTP 200) and 5 "Bientôt disponible" ones (Legal AI, Entrepreneur AI, Adala Search, Public Employment Legal AI, Public Employment Legal Search). **The site is a JS single-page app** — a plain fetch returns almost no text; render it in headless Chromium (Playwright) to read the catalogue. Its homepage counter says "10 solutions IA" but the catalogue lists 9; the page states both rather than picking one.
   - Earlier same-week batches added `#epargne`, `#sante`, `#electoral`, `#tajnid`, `#passjeunes` (promo-code mechanism), `#autoentrepreneur`, `#rnp` (restructured into a two-step RNP -> RSU flow), `#utilities`, `#chikaya`.
 - **Working on now:** Nothing in flight. All sections were checked with Python's `html.parser` (no structural errors) plus a section/id-balance script (24 sections, all nav-pill anchors match section ids 1:1, no duplicate checklist ids across 74 checkboxes). The Darija translations added across all these batches have not been proofread by a native speaker.
-- **Next up:**
-  1. Have a Darija speaker proofread the `data-ary` translations — written by the AI assistant mirroring the file's existing vocabulary, not verified by a native speaker.
-  2. Verify under-18 eligibility details for the youth savings accounts in `#epargne` (legal-guardian angle) — not yet confirmed against an official source.
-  3. `#mariage`'s Adoul-fee fact is deliberately vague ("variable, vérifier au tribunal") because sourced figures conflicted (a consulate/MRE-context page quoted €200–500, which likely bundles translation/apostille costs, not a domestic Adoul honorarium) — replace with a real figure only if a clean domestic source turns up.
-  4. Manually re-check the Daam Sakane / E-Blagh facts in `#portails` against the live sites once they stop returning 503 to fetch tools.
-  5. Possibly archive backup copies of the passeport.ma legal-text PDFs the way the alhalalmadania ones were archived.
-  6. **Recurring — check ai.mmsp.gov.ma for newly released AI solutions/models.** Render the catalogue (it's a JS app, see `#portails` note above), compare against the `#portails` AI Marketplace block: move any "Bientôt disponible" item that now has an "Accéder à la solution" link into the *Solutions disponibles* list (with its URL in both the list and the links-row), add any brand-new entries, and bump the "état au JJ/MM/AAAA" date in both the French text and its `data-ary`. Last checked: 2026-12-18.
+- **Next up:** see [`ROADMAP.md`](./ROADMAP.md). It is the single to-do list: recurring checks (including the monthly AI Marketplace check), pending fixes and verifications, future projects and ideas, and a Done log. Don't keep a second to-do list in this file.
 
 ## 8. Update Protocol (Verbatim)
 
@@ -95,3 +90,4 @@ _Last synced: 2026-12-18_
 > 5. Rewrite — do not append. One clean source of truth. Preserve still-true content, revise the rest.
 > 6. Keep §1 and §2 in plain English. Keep the file under ~350 lines.
 > 7. **Also update `README.md`** whenever a section is added/removed/renamed in `index.html`, or the run/setup instructions change. Keep `README.md` short and human-friendly (topic list, how to run it, how to contribute) — the exhaustive detail belongs here in `CONTEXT.md`, not there.
+> 8. **Never put to-dos in this file.** The plan lives in [`ROADMAP.md`](./ROADMAP.md). When a task is done, move it to its ✅ Done section with the date and PR link. New plans or ideas go there too.
