@@ -1,5 +1,5 @@
 # useful-stuffs — AI Context File
-_Last synced: 2026-08-31_
+_Last synced: 2026-12-18_
 
 ## 1. What This Is (Plain English)
 
@@ -25,7 +25,7 @@ _Last synced: 2026-08-31_
 - **Language + runtime:** Plain HTML5, CSS, and vanilla JavaScript (ES5-style, runs in any browser). No runtime, no package manager — there is no `package.json`, no lockfile, no `.nvmrc`.
 - **Framework / key libraries:** None. Zero dependencies, on purpose.
 - **What kind of project:** A single-file static web page plus a folder of PDF assets.
-- **External services:** None at runtime. The page only *links out* to Moroccan government, financial and EU youth portals (cnie.ma, passeport.ma, idarati.ma, wraqi.ma, consulat.ma, watiqa.ma, alhalalmadania.ma, sgg.gov.ma, maroc.ma, cnss.ma, cnops.org.ma, listeselectorales.ma, tajnid.ma, recrutement.far.ma, casablanca-bourse.com, ammc.ma, bkam.ma, albaridbank.ma, groupebcp.com, tamwilcom.ma, passjeunes.ma, ae.gov.ma, rn.ae.gov.ma, rnp.ma, rsu.ma, chikaya.ma, lydec.co.ma, redal.ma, amendis.ma, onee.ma, eadoul.justice.gov.ma, siaa.justice.gov.ma, minhaty.ma, diplomatie.ma, acaps.ma, daamsakane.ma, e-blagh.ma, tax.gov.ma, vignette.ma, epolice.ma, youth.europa.eu, and others). Nothing is fetched or posted.
+- **External services:** None at runtime. The page only *links out* to Moroccan government, financial and EU youth portals (cnie.ma, passeport.ma, idarati.ma, wraqi.ma, consulat.ma, watiqa.ma, alhalalmadania.ma, sgg.gov.ma, maroc.ma, cnss.ma, cnops.org.ma, listeselectorales.ma, tajnid.ma, recrutement.far.ma, casablanca-bourse.com, ammc.ma, bkam.ma, albaridbank.ma, groupebcp.com, tamwilcom.ma, passjeunes.ma, ae.gov.ma, rn.ae.gov.ma, rnp.ma, rsu.ma, chikaya.ma, lydec.co.ma, redal.ma, amendis.ma, onee.ma, eadoul.justice.gov.ma, siaa.justice.gov.ma, minhaty.ma, diplomatie.ma, acaps.ma, daamsakane.ma, e-blagh.ma, ai.mmsp.gov.ma (+ its solution subdomains chatbot.idarati.ma, meeting.ai.mmsp.gov.ma, pdf.ai.mmsp.gov.ma, bo.ai.mmsp.gov.ma), tax.gov.ma, vignette.ma, epolice.ma, youth.europa.eu, and others). Nothing is fetched or posted.
 
 ## 4. Code Map (The Important Files Only)
 
@@ -74,6 +74,7 @@ _Last synced: 2026-08-31_
   - `#esc` — the EU's European Solidarity Corps ("Youth Europa"): fully-funded volunteering for 17-30 year-olds, Morocco eligible as an EU-neighbouring third country, registration via EU Login on youth.europa.eu/solidarity, CSM Maroc named as a local Quality-Label-holding partner org. Gained a "Pays couverts" sub-block (sourced from youth.europa.eu's Countries covered page) listing the 3 country tiers — 27 EU countries, 4 programme-associated (Iceland, Liechtenstein, North Macedonia, Türkiye), and 22 non-associated (Morocco included) — plus a tip that Humanitarian Aid Volunteering is the one activity open beyond this list.
   - `#casier` gained an h3 sub-block for epolice.ma's certificat de bonne conduite (shahada husn sira) — an 8-step checklist plus a tip distinguishing it from the bulletin n°3 casier judiciaire already covered there (different issuer: DGSN/police vs. ministere de la Justice; epolice.ma launched Dec 2024).
   - `#portails` gained Daam Sakane (daamsakane.ma, state housing-purchase aid, up to 100,000 DH) and E-Blagh (e-blagh.ma, DGSN's illicit-content reporting portal) — both sourced from press coverage since the sites themselves return 503 to fetch tools, same as idarati.ma/alhalalmadania.ma.
+  - `#portails` gained (2026-12-18) an **AI Marketplace (ai.mmsp.gov.ma)** sub-block, placed right after the Idarati/Wraqi links-row (same ministry: Transition Numérique). It lists the catalogue **as of 18/12/2026**: 4 live solutions (Idarati AI, Sovereign Meeting Assistant, Sovereign Document Suite, Bulletin Officiel Search — all 4 URLs returned HTTP 200) and 5 "Bientôt disponible" ones (Legal AI, Entrepreneur AI, Adala Search, Public Employment Legal AI, Public Employment Legal Search). **The site is a JS single-page app** — a plain fetch returns almost no text; render it in headless Chromium (Playwright) to read the catalogue. Its homepage counter says "10 solutions IA" but the catalogue lists 9; the page states both rather than picking one.
   - Earlier same-week batches added `#epargne`, `#sante`, `#electoral`, `#tajnid`, `#passjeunes` (promo-code mechanism), `#autoentrepreneur`, `#rnp` (restructured into a two-step RNP -> RSU flow), `#utilities`, `#chikaya`.
 - **Working on now:** Nothing in flight. All sections were checked with Python's `html.parser` (no structural errors) plus a section/id-balance script (24 sections, all nav-pill anchors match section ids 1:1, no duplicate checklist ids across 74 checkboxes). The Darija translations added across all these batches have not been proofread by a native speaker.
 - **Next up:**
@@ -82,6 +83,7 @@ _Last synced: 2026-08-31_
   3. `#mariage`'s Adoul-fee fact is deliberately vague ("variable, vérifier au tribunal") because sourced figures conflicted (a consulate/MRE-context page quoted €200–500, which likely bundles translation/apostille costs, not a domestic Adoul honorarium) — replace with a real figure only if a clean domestic source turns up.
   4. Manually re-check the Daam Sakane / E-Blagh facts in `#portails` against the live sites once they stop returning 503 to fetch tools.
   5. Possibly archive backup copies of the passeport.ma legal-text PDFs the way the alhalalmadania ones were archived.
+  6. **Recurring — check ai.mmsp.gov.ma for newly released AI solutions/models.** Render the catalogue (it's a JS app, see `#portails` note above), compare against the `#portails` AI Marketplace block: move any "Bientôt disponible" item that now has an "Accéder à la solution" link into the *Solutions disponibles* list (with its URL in both the list and the links-row), add any brand-new entries, and bump the "état au JJ/MM/AAAA" date in both the French text and its `data-ary`. Last checked: 2026-12-18.
 
 ## 8. Update Protocol (Verbatim)
 
